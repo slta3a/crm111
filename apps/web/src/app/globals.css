@@ -1,0 +1,36 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    font-family: var(--font-plex-arabic), var(--font-inter), system-ui, -apple-system, sans-serif;
+  }
+
+  html[lang='en'] {
+    font-family: var(--font-inter), var(--font-plex-arabic), system-ui, -apple-system, sans-serif;
+  }
+
+  body {
+    @apply bg-base text-ink antialiased;
+    font-size: 0.875rem; /* 14px body per design system §2 */
+    line-height: 1.6;
+  }
+
+  ::selection {
+    @apply bg-primary/15;
+  }
+}
+
+@layer utilities {
+  .kpi-number {
+    @apply text-[28px] font-bold leading-9 tabular-nums;
+  }
+
+  /* sensitive screens: discourage casual printing/copying (best-effort) */
+  @media print {
+    .no-print {
+      display: none !important;
+    }
+  }
+}
