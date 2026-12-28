@@ -1,0 +1,39 @@
+# Insent CRM — development stack (databases only; apps run with npm)
+# Usage: copy .env.example to .env first, then:
+#   docker compose -f docker-compose.dev.yml up -d
+#
+# The postgres service mounts the same least-privilege role-creation script
+# as production, so local dev matches the real deployment model.
+services:
+  postgres:
+    image: postgres:17-alpine
+    container_name: insent-postgres-dev
+    env_file: .env
+    environment:
+      POSTGRES_USER: insent_migrator
+      POSTGRES_PASSWORD: dev_migrator
+      POSTGRES_DB: insent
+    ports:
+      - '5432:5432'
+    volumes:
+      - pgdata-dev:/var/lib/postgresql/data
+      - ./docker/postgres/initdb:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U insent_migrator -d insent']
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  redis:
+    image: redis:7-alpine
+    container_name: insent-redis-dev
+    ports:
+      - '6379:6379'
+    healthcheck:
+      test: ['CMD', 'redis-cli', 'ping']
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+volumes:
+  pgdata-dev:

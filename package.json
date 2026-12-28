@@ -1,0 +1,31 @@
+{
+  "name": "insent-crm",
+  "version": "2026.1.0",
+  "private": true,
+  "description": "Insent CRM 2026 — Multi-tenant real estate SaaS CRM for the Egyptian market",
+  "license": "UNLICENSED",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "db:generate": "npm -w @insent/db run generate",
+    "db:migrate": "npm -w @insent/db run migrate",
+    "db:push": "npm -w @insent/db run push",
+    "db:seed": "npm -w @insent/db run seed",
+    "build:shared": "npm -w @insent/shared run build",
+    "dev:api": "npm run build:shared && npm -w @insent/api run start:dev",
+    "dev:owner-api": "npm run build:shared && npm -w @insent/owner-api run start:dev",
+    "dev:web": "npm -w @insent/web run dev",
+    "dev:owner": "npm -w @insent/owner run dev",
+    "dev:site": "npm -w @insent/site run dev",
+    "build": "npm run build:shared && npm -w @insent/api run build && npm -w @insent/owner-api run build && npm -w @insent/web run build && npm -w @insent/owner run build && npm -w @insent/site run build",
+    "test:shared": "npm -w @insent/shared test",
+    "test:api": "npm -w @insent/api test",
+    "test:api:integration": "npm -w @insent/api run test:integration",
+    "typecheck": "npm -w @insent/shared run typecheck && npm -w @insent/api run typecheck && npm -w @insent/owner-api run typecheck && npm -w @insent/web run typecheck && npm -w @insent/owner run typecheck && npm -w @insent/site run typecheck"
+  }
+}

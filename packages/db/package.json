@@ -1,0 +1,26 @@
+{
+  "name": "@insent/db",
+  "version": "2026.1.0",
+  "private": true,
+  "description": "Insent CRM — Prisma schema, migrations, RLS policies and dev seed",
+  "scripts": {
+    "generate": "prisma generate --schema prisma/schema.prisma",
+    "migrate": "bash ../../scripts/migrate.sh",
+    "push": "prisma db push --schema prisma/schema.prisma",
+    "studio": "prisma studio --schema prisma/schema.prisma",
+    "seed": "tsx prisma/seed.ts"
+  },
+  "prisma": {
+    "seed": "tsx prisma/seed.ts"
+  },
+  "dependencies": {
+    "@prisma/client": "^5.22.0"
+  },
+  "devDependencies": {
+    "@node-rs/argon2": "^2.0.0",
+    "@types/node": "^20.14.0",
+    "prisma": "^5.19.0",
+    "tsx": "^4.19.0",
+    "typescript": "^5.5.0"
+  }
+}

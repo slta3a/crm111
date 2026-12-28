@@ -1,0 +1,22 @@
+# gitleaks configuration — pre-commit secret scanning
+# Install: brew install gitleaks  (or apt equivalent)
+# Run before each commit:  gitleaks detect --source . -v
+title = "gitleaks config"
+
+[extend]
+useDefault = true
+
+[[rules]]
+id = "insent-env-secrets"
+description = "Insent secrets in non-example files"
+regex = '''(?i)(JWT_ACCESS_SECRET|APP_ENCRYPTION_KEY|AUDIT_HASH_PEPPER|OWNER_JWT_ACCESS_SECRET|POSTGRES_PASSWORD|_DB_PASSWORD)\s*[:=]\s*['"]?[A-Za-z0-9+/]{20,}'''
+path = '''(?!\.env\.example)'''
+
+[allowlist]
+description = "allow examples and docs"
+paths = [
+  '''(^|/)\.env\.example$''',
+  '''(^|/)docs/''',
+  '''(^|/)README\.md$''',
+  '''package-lock\.json$''',
+]
